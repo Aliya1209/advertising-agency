@@ -1,0 +1,577 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreativeMinds - Creative Advertising Agency</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        /* Base Styles */
+        :root {
+            --primary-color: #2C3E50;    /* Deep Navy Blue */
+            --secondary-color: #34495E;   /* Slate Blue */
+            --accent-color: #3498DB;      /* Bright Blue */
+            --background-color: #F8FAFC;  /* Light Gray */
+            --text-color: #2C3E50;        /* Dark Navy */
+            --hover-color: #2980B9;       /* Darker Blue */
+            --light-accent: #E3F2FD;      /* Light Blue */
+            --white: #FFFFFF;
+            --gray-100: #F8FAFC;
+            --gray-200: #E2E8F0;
+            --gray-300: #CBD5E1;
+            --gray-400: #94A3B8;
+            --gray-500: #64748B;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1E293B;
+            --gray-900: #0F172A;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+
+        /* Common Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--gray-600);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--gray-100);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 5px;
+        }
+
+        /* Header Styles */
+        header {
+            background: var(--white);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(44, 62, 80, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--gray-700);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .mobile-menu {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            background-image: url('images/hero/hero-1.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(44, 62, 80, 0.85);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Buttons */
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: var(--accent-color);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        .cta-button:hover {
+            background: var(--hover-color);
+            transform: translateY(-2px);
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 0;
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            padding: 0 20px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(44, 62, 80, 0.1);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(44, 62, 80, 0.15);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 160px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 0;
+            background: var(--background-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(44, 62, 80, 0.1);
+        }
+
+        /* Contact Section */
+       
+        /* Footer */
+        .footer {
+            background: var(--gray-900);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--white);
+        }
+
+        .footer-section p {
+            color: var(--gray-400);
+            line-height: 1.6;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: var(--gray-400);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--gray-800);
+            color: var(--gray-500);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .about-content,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <a href="index.php" class="logo">CreativeMinds</a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#about">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1>Transform Your Brand With Creative Excellence</h1>
+            <p>We turn ideas into remarkable brand experiences</p>
+            <div class="hero-buttons">
+                <a href="contact.html" class="cta-button primary">Get Started</a>
+                <a href="portfolio.html" class="cta-button secondary">View Our Work</a>
+            </div>
+        </div>
+        <div class="hero-images">
+            <img src="images/hero/hero-4.jpg" alt="Creative Workspace" class="hero-img">
+            <img src="images/hero/hero-3.jpg" alt="Digital Marketing" class="hero-img">
+            <img src="images/hero/hero-5.jpg" alt="Brand Strategy" class="hero-img">
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>Who We Are</h2>
+                    <p class="lead">We're a team of creative minds passionate about building remarkable brands.</p>
+                    <p>With over a decade of experience in advertising and digital marketing, we help businesses transform their ideas into powerful brand stories that resonate with their audience.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>250+</h3>
+                            <p>Projects Completed</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>120+</h3>
+                            <p>Happy Clients</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>15+</h3>
+                            <p>Industry Awards</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="images/hero/hero-5.jpg" alt="Our Creative Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <p class="section-subtitle">Comprehensive solutions for your brand's success</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/hero/hero-6.jpg" alt="Brand Design">
+                    </div>
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Brand Design</h3>
+                    <p>Create a unique and memorable brand identity that sets you apart from the competition.</p>
+                    <ul class="service-features">
+                        <li>Logo Design</li>
+                        <li>Brand Guidelines</li>
+                        <li>Visual Identity</li>
+                        <li>Brand Strategy</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/hero/hero-8.jpg" alt="Digital Marketing">
+                    </div>
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Digital Marketing</h3>
+                    <p>Reach your target audience effectively with data-driven digital marketing strategies.</p>
+                    <ul class="service-features">
+                        <li>SEO Optimization</li>
+                        <li>Content Marketing</li>
+                        <li>Email Campaigns</li>
+                        <li>PPC Advertising</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/hero/hero-9.jpg" alt="Video Production">
+                    </div>
+                    <i class="fas fa-video"></i>
+                    <h3>Video Production</h3>
+                    <p>Tell your story through engaging video content that captivates your audience.</p>
+                    <ul class="service-features">
+                        <li>Commercial Videos</li>
+                        <li>Corporate Films</li>
+                        <li>Social Media Content</li>
+                        <li>Animation</li>
+                    </ul>
+                </div>
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="images/hero/hero-3.jpg" alt="Social Media">
+                    </div>
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Social Media</h3>
+                    <p>Build and engage your community with strategic social media management.</p>
+                    <ul class="service-features">
+                        <li>Content Strategy</li>
+                        <li>Community Management</li>
+                        <li>Social Analytics</li>
+                        <li>Influencer Marketing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <h2>Our Work</h2>
+            <p class="section-subtitle">Some of our finest projects that showcase our expertise</p>
+            <div class="portfolio-grid">
+                <div class="portfolio-item" data-category="branding">
+                    <img src="images/portfolio/img-1.jpg" alt="Portfolio Project 1">
+                    <div class="portfolio-overlay">
+                        <h3>Creative Branding</h3>
+                        <p>Brand Identity Project</p>
+                        <a href="portfolio.html" class="portfolio-link">View Project</a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="digital">
+                    <img src="images/portfolio/img-2.jpg" alt="Portfolio Project 2">
+                    <div class="portfolio-overlay">
+                        <h3>Digital Marketing</h3>
+                        <p>Social Media Campaign</p>
+                        <a href="portfolio.html" class="portfolio-link">View Project</a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="video">
+                    <img src="images/portfolio/img-3.jpg" alt="Portfolio Project 3">
+                    <div class="portfolio-overlay">
+                        <h3>Video Production</h3>
+                        <p>Corporate Video</p>
+                        <a href="portfolio.html" class="portfolio-link">View Project</a>
+                    </div>
+                </div>
+                <div class="portfolio-item" data-category="branding">
+                    <img src="images/portfolio/img-4.jpg" alt="Portfolio Project 4">
+                    <div class="portfolio-overlay">
+                        <h3>Brand Strategy</h3>
+                        <p>Visual Identity</p>
+                        <a href="portfolio.html" class="portfolio-link">View Project</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>What Our Clients Say</h2>
+            <p class="section-subtitle">Success stories from businesses we've helped grow</p>
+            <div class="testimonials-grid">
+                <div class="testimonial">
+                    <div class="client-image">
+                        <img src="images/testimonials/pic 1.jpg" alt="Sarah Johnson - CEO, TechStart Inc.">
+                    </div>
+                    <div class="testimonial-text">
+                        <p>"CreativeMinds transformed our brand identity and helped us reach new heights in our digital presence. Their team's creativity and dedication to our success was outstanding."</p>
+                        <div class="client-info">
+                            <h4>Sarah Johnson</h4>
+                            <span>CEO, TechStart Inc.</span>
+                            <div class="client-achievement">
+                                <i class="fas fa-chart-line"></i>
+                                <span>150% Growth in Engagement</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="client-image">
+                        <img src="images/testimonials/pic 2.jpg" alt="Michael Chen - Marketing Director, GrowthLabs">
+                    </div>
+                    <div class="testimonial-text">
+                        <p>"Working with CreativeMinds was a game-changer for our business. Their strategic approach to digital marketing delivered real results and helped us build a strong online community."</p>
+                        <div class="client-info">
+                            <h4>Michael Chen</h4>
+                            <span>Marketing Director, GrowthLabs</span>
+                            <div class="client-achievement">
+                                <i class="fas fa-bullseye"></i>
+                                <span>200% Higher Conversions</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="client-image">
+                        <img src="images/testimonials/pic 3.jpg" alt="Emily Rodriguez - Founder, StyleHub">
+                    </div>
+                    <div class="testimonial-text">
+                        <p>"The video production team at CreativeMinds created stunning content that perfectly captured our brand's essence. Their creative vision helped us establish a strong brand presence."</p>
+                        <div class="client-info">
+                            <h4>Emily Rodriguez</h4>
+                            <span>Founder, StyleHub</span>
+                            <div class="client-achievement">
+                                <i class="fas fa-video"></i>
+                                <span>400% Sales Increase</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>CreativeMinds</h3>
+                <p>Transform your brand with creative excellence. We're here to help you grow your business with innovative advertising solutions.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul>
+                    <li><a href="#services">Brand Design</a></li>
+                    <li><a href="#services">Digital Marketing</a></li>
+                    <li><a href="#services">Video Production</a></li>
+                    <li><a href="#services">Social Media</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to our newsletter for the latest updates and insights.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 CreativeMinds. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html> 
